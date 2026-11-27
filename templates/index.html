@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>Merge PDFs</h2>
+  <p class="help">Combine two or more PDFs into one, in the order you pick them. The merged file downloads straight away.</p>
+  <form method="post" action="{{ url_for('merge') }}" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="field">
+        <label for="merge-files">PDF files</label>
+        <input type="file" id="merge-files" name="files" accept=".pdf" multiple required>
+      </div>
+    </div>
+    <button class="btn" type="submit">Merge and download</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Split a PDF</h2>
+  <p class="help">Without ranges you get one file per page; with ranges like <span class="mono">1-3,5</span> you get one file per range. The parts download as a zip.</p>
+  <form method="post" action="{{ url_for('split') }}" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="field">
+        <label for="split-file">PDF file</label>
+        <input type="file" id="split-file" name="file" accept=".pdf" required>
+      </div>
+      <div class="field">
+        <label for="split-ranges">Ranges (optional)</label>
+        <input type="text" id="split-ranges" name="ranges" placeholder="e.g. 1-3,5">
+      </div>
+    </div>
+    <button class="btn" type="submit">Split and download zip</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Rotate pages</h2>
+  <p class="help">Rotate all pages, or only the pages you list (1-based, e.g. <span class="mono">2,4-5</span>).</p>
+  <form method="post" action="{{ url_for('rotate') }}" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="field">
+        <label for="rotate-file">PDF file</label>
+        <input type="file" id="rotate-file" name="file" accept=".pdf" required>
+      </div>
+      <div class="field">
+        <label for="rotate-angle">Angle</label>
+        <select id="rotate-angle" name="angle">
+          <option value="90">90&deg;</option>
+          <option value="180">180&deg;</option>
+          <option value="270">270&deg;</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rotate-pages">Pages (optional, all by default)</label>
+        <input type="text" id="rotate-pages" name="pages" placeholder="e.g. 1,3-4">
+      </div>
+    </div>
+    <button class="btn" type="submit">Rotate and download</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Extract pages</h2>
+  <p class="help">Copy the pages you list into a new PDF.</p>
+  <form method="post" action="{{ url_for('extract') }}" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="field">
+        <label for="extract-file">PDF file</label>
+        <input type="file" id="extract-file" name="file" accept=".pdf" required>
+      </div>
+      <div class="field">
+        <label for="extract-pages">Pages</label>
+        <input type="text" id="extract-pages" name="pages" placeholder="e.g. 1,3-4" required>
+      </div>
+    </div>
+    <button class="btn" type="submit">Extract and download</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>PDF info</h2>
+  <p class="help">Show the page count, metadata, and per-page size and rotation.</p>
+  <form method="post" action="{{ url_for('info') }}" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="field">
+        <label for="info-file">PDF file</label>
+        <input type="file" id="info-file" name="file" accept=".pdf" required>
+      </div>
+    </div>
+    <button class="btn" type="submit">Show info</button>
+  </form>
+</div>
+{% endblock %}

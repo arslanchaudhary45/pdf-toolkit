@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+  <div class="stat"><div class="label">File</div><div class="value" style="font-size: 1.1rem;">{{ filename }}</div></div>
+  <div class="stat"><div class="label">Pages</div><div class="value">{{ page_count }}</div></div>
+  <div class="stat"><div class="label">Metadata entries</div><div class="value">{{ meta|length }}</div></div>
+</div>
+
+<div class="card">
+  <h2>Metadata</h2>
+  {% if meta %}
+  <table>
+    <thead>
+      <tr><th>Key</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      {% for key, value in meta.items() %}
+      <tr><td><strong>{{ key }}</strong></td><td>{{ value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No metadata in this file.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Pages</h2>
+  <table>
+    <thead>
+      <tr><th>Page</th><th class="num">Width (pt)</th><th class="num">Height (pt)</th><th class="num">Rotation</th></tr>
+    </thead>
+    <tbody>
+      {% for page in pages %}
+      <tr>
+        <td>{{ page.number }}</td>
+        <td class="num">{{ page.width }}</td>
+        <td class="num">{{ page.height }}</td>
+        <td class="num">{{ page.rotation }}&deg;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top: 12px;"><a class="btn secondary" href="{{ url_for('index') }}">Back</a></p>
+</div>
+{% endblock %}
